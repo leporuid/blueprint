@@ -392,6 +392,10 @@ rec {
         self = throw "self was renamed to flake";
       };
 
+      hmSpecialArgs = specialArgs // {
+        users = homesGeneric;
+      };
+
       inherit
         (mkEachSystem {
           inherit
@@ -594,7 +598,7 @@ rec {
         eachSystem (
           { pkgs, system, ... }:
           {
-            homeConfigurations = 
+            homeConfigurations =
               lib.mapAttrs (
                 _name: homeData:
                 mkHomeConfiguration {
@@ -604,9 +608,9 @@ rec {
               ) homesFlat
               // lib.mapAttrs (
                 username: modulePath: mkHomeConfiguration { inherit pkgs system username modulePath; }
-            ) homesGeneric;
-            }
-          );
+              ) homesGeneric;
+          }
+        );
 
       hosts = importDir (src + "/hosts") (
         entries:
